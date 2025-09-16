@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestão de Empenhos - Cooperativas</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="header-title">
+                    <i class="fas fa-chart-line"></i>
+                    Sistema de Gestão de Empenhos
+                </h1>
+                <p class="header-subtitle">Controle e análise de contratos de cooperativas</p>
+            </div>
+        </header>
+
+        <!-- Tabs Navigation -->
+        <div class="tabs-container">
+            <div class="tabs-nav">
+                <button class="tab-button active" data-tab="upload">Importar Dados</button>
+                <button class="tab-button" data-tab="dashboard">Dashboard</button>
+            </div>
+
+            <!-- Upload Section Tab -->
+            <div class="tab-content active" id="upload">
+                <section class="upload-section">
+                    <div class="upload-card">
+                        <div class="upload-icon">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <h2>Importar Dados</h2>
+                        <p>Faça upload da planilha de empenhos (Excel ou CSV)</p>
+                        <div class="upload-area" id="uploadArea">
+                            <input type="file" id="fileInput" accept=".xlsx,.xls,.csv" hidden>
+                            <div class="upload-content">
+                                <i class="fas fa-file-excel"></i>
+                                <span>Clique aqui ou arraste o arquivo</span>
+                            </div>
+                        </div>
+                        <div class="file-info" id="fileInfo" style="display: none;">
+                            <i class="fas fa-check-circle"></i>
+                            <span id="fileName"></span>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Dashboard Section Tab -->
+            <div class="tab-content" id="dashboard">
+                <section class="dashboard">
+
+
+                    <!-- Filters -->
+                    <div class="filters">
+                        <div class="filter-group">
+                            <label for="mesFilter">Mês:</label>
+                            <select id="mesFilter">
+                                <option value="">Todos os meses</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="setorFilter">Setor:</label>
+                            <select id="setorFilter">
+                                <option value="">Todos os setores</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label for="contratoFilter">Contrato:</label>
+                            <select id="contratoFilter">
+                                <option value="">Todos os contratos</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Buttons to show sections -->
+                    <div class="section-buttons">
+                        <button class="btn" id="showTableBtn">
+                            <i class="fas fa-table"></i>
+                            Detalhes dos Empenhos
+                        </button>
+                        <button class="btn" id="showContractsBtn">
+                            <i class="fas fa-file-contract"></i>
+                            Análise de Contratos
+                        </button>
+                    </div>
+
+                    <!-- Data Table -->
+                    <div class="table-section hidden" id="tableSection">
+                        <div class="table-header">
+                            <h3>Detalhes dos Empenhos</h3>
+                            <div class="table-actions">
+                                <button class="btn btn-secondary" id="exportBtn">
+                                    <i class="fas fa-download"></i>
+                                    Exportar
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="chart-container">
+                            <div class="chart-content">
+                                <h3>Distribuição de Empenhos por Setor</h3>
+                                <canvas id="sectorPieChart"></canvas>
+                            </div>
+
+                        </div>
+
+                        <div class="chart-container">
+                            <div class="chart-content">
+                                <h3>Utilização de Empenhos por Mês</h3>
+                                <canvas id="monthlyBarChart"></canvas>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Contract Analysis -->
+                    <div class="contract-analysis hidden" id="contractAnalysisSection">
+                        <h3>Análise de Contratos</h3>
+                        <div class="contract-cards" id="contractCards">
+                            <!-- Contract cards will be generated dynamically -->
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+
+
+
+            <!-- Contract Details Section -->
+            <div class="contract-details-section hidden" id="contractDetailsSection">
+                <h3>Detalhes do Contrato: <span id="contractDetailsTitle"></span></h3>
+                <button class="btn" id="backToContractsBtn">
+                    <i class="fas fa-arrow-left"></i> Voltar para Análise de Contratos
+                </button>
+                <div id="contractDetailsContent">
+                    <div class="analysis-card">
+                        <h4>Média de Uso Mensal</h4>
+                        <p id="monthlyUsage"></p>
+                    </div>
+                    <div class="analysis-card">
+                        <h4>Estimativa de Duração (Meses)</h4>
+                        <p id="estimatedDuration"></p>
+                    </div>
+                    <!-- Gráfico de uso mensal pode ser adicionado aqui -->
+                    <canvas id="monthlyUsageChart"></canvas>
+                </div>
+            </div>
+
+
